@@ -1,50 +1,46 @@
-// Wait until the HTML document is fully loaded
 document.addEventListener('DOMContentLoaded', function() {
 
     // Select DOM elements
-    const addButton = document.getElementById('add-task-btn');  // "Add Task" button
-    const taskInput = document.getElementById('task-input');  // Task input field
-    const taskList = document.getElementById('task-list');  // Unordered list for tasks
+    const addButton = document.getElementById('add-task-btn'); // your button ID
+    const taskInput = document.getElementById('task-input'); // input field
+    const taskList = document.getElementById('task-list'); // ul for tasks
 
     // Function to add a new task
     function addTask() {
-        // Get the input value and trim whitespace
-        const taskText = taskInput.value.trim();
+        const taskText = taskInput.value.trim(); // get input and remove spaces
 
-        // Check if input is empty
         if (taskText === "") {
-            alert("Please enter a task!");  // Prompt user if empty
-            return;
+            alert("Please enter a task!");
+            return; // exit if empty
         }
 
-        // Create a new list item (li)
+        // Create list item
         const li = document.createElement('li');
         li.textContent = taskText;
 
-        // Create a "Remove" button for the task
-        const removeButton = document.createElement('button');
-        removeButton.textContent = 'Remove';
-        removeButton.className = 'remove-btn';
+        // Create remove button
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = "Remove";
+        removeBtn.className = 'remove-btn';
 
-        // Assign click event to remove the task
-        removeButton.onclick = function() {
+        // Remove task when button is clicked
+        removeBtn.onclick = function() {
             taskList.removeChild(li);
-        }
+        };
 
-        // Append remove button to the list item
-        li.appendChild(removeButton);
-
-        // Append the list item to the task list
+        // Append remove button to li, then li to task list
+        li.appendChild(removeBtn);
         taskList.appendChild(li);
 
-        // Clear the input field
+        // Clear input
         taskInput.value = '';
+        taskInput.focus(); // optional: focus back on input
     }
 
-    // Event listener for "Add Task" button click
+    // Event listener for button click
     addButton.addEventListener('click', addTask);
 
-    // Event listener for pressing "Enter" key in the input field
+    // Event listener for pressing Enter in the input
     taskInput.addEventListener('keypress', function(event) {
         if (event.key === 'Enter') {
             addTask();
@@ -52,3 +48,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
 });
+
